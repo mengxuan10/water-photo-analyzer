@@ -80,8 +80,8 @@ with st.sidebar:
     st.markdown('<div class="eyebrow">Field notes · early design</div>', unsafe_allow_html=True)
     st.markdown("### 💧 Water Photo Analyzer")
     st.caption("A guided workspace for documenting a water-test sample.")
-    st.markdown("---
-**Your workflow**")
+    st.markdown("---")
+    st.markdown("**Your workflow**")
     current = st.session_state.page
     for i, label in enumerate(STEPS):
         mark = "●" if i == PAGE_INDEX[current] else ("✓" if i < PAGE_INDEX[current] else "○")

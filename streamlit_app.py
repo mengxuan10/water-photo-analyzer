@@ -17,6 +17,35 @@ st.markdown(
     p,li { color:#385653; }
     div.stButton > button { border-radius:999px; min-height:2.8rem; font-weight:650; }
     div.stButton > button[kind="primary"] { background:var(--teal); border-color:var(--teal); }
+    div.stButton > button:disabled {
+        background:#4b6b63 !important;
+        border-color:#4b6b63 !important;
+        color:#ffffff !important;
+        opacity:1 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
+        color:var(--ink) !important;
+    }
+    div[data-testid="stCheckbox"] label { align-items:flex-start; }
+    div[data-testid="stCheckbox"] [data-testid="stWidgetLabel"] {
+        flex:1 1 0;
+        min-width:0;
+    }
+    div[data-testid="stCheckbox"] .stMarkdownEllipsis,
+    div[data-testid="stCheckbox"] [data-testid="stMarkdownContainer"],
+    div[data-testid="stCheckbox"] [data-testid="stMarkdownContainer"] p {
+        display:block !important;
+        max-width:100%;
+        max-height:none !important;
+        white-space:normal !important;
+        overflow:visible !important;
+        text-overflow:clip !important;
+        -webkit-line-clamp:unset !important;
+        overflow-wrap:anywhere;
+        line-height:1.45;
+    }
     div[data-testid="stVerticalBlockBorderWrapper"] { border-color:var(--line); border-radius:18px; background:#ffffffc9; }
     .eyebrow { color:#55766e; font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:750; }
     .hero { background:linear-gradient(145deg,#173f3c,#27665b); color:#f5fbf6; border-radius:24px; padding:1.6rem; min-height:245px; }
@@ -28,7 +57,11 @@ st.markdown(
     .swatch { display:inline-block; width:1rem; height:1rem; border-radius:4px; margin-right:.45rem; vertical-align:-.15rem; border:1px solid #173c3b22; }
     .metric { color:#183d3b; font-size:1.7rem; font-weight:750; }
     .foot { border-top:1px solid var(--line); margin-top:2rem; padding-top:1rem; color:#627872; font-size:.84rem; }
-    @media (max-width:760px) { .block-container { padding:1rem 1rem 3rem; } .hero { min-height:200px; } }
+    @media (max-width:760px) {
+        .block-container { padding:1rem 1rem 3rem; }
+        .hero { min-height:200px; }
+        div[data-testid="stCheckbox"] label { gap:.55rem; }
+    }
     </style>
     """,
     unsafe_allow_html=True,
